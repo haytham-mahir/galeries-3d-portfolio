@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Questrial&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#e4e2db,#121416);--panel:light-dark(rgba(255,255,255,.9),rgba(24,27,30,.9));--ink:light-dark(#141414,#ecebe6);--mute:light-dark(#5d5d58,#a3a39c);--line:light-dark(#d9d7cf,#33373b);--acc:#c4572f;--acc2:light-dark(#f6e3d9,#3a2219)}
+:root{color-scheme:light dark;--bg:light-dark(#e4e2db,#121416);--panel:light-dark(rgba(252,251,248,.82),rgba(22,24,27,.8));--ink:light-dark(#141414,#ecebe6);--mute:light-dark(#5d5d58,#a3a39c);--line:light-dark(#d9d7cf,#33373b);--acc:#c4572f;--acc2:light-dark(#f6e3d9,#3a2219)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%;height:100dvh;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow:hidden;overscroll-behavior:none;-webkit-tap-highlight-color:transparent}
@@ -25,28 +25,39 @@ button{font:inherit;color:inherit}
 #stage{position:fixed;inset:0}
 #stage canvas{display:block;width:100%;height:100%;touch-action:none}
 #load{position:fixed;inset:0;display:grid;place-items:center;background:var(--bg);z-index:50;transition:opacity .6s}
-#load div{text-align:center}#load h1{font-size:40px}#load p{color:var(--mute)}
+#load div{text-align:center;padding:24px}#load h1{font-size:52px;letter-spacing:.01em;margin-top:6px}#load p{color:var(--mute);margin:6px 0 0}
+#load svg path{fill:none;stroke-width:1.3;stroke-dasharray:900;stroke-dashoffset:900;animation:draw 2.4s ease forwards}
+#load .d1{stroke:var(--acc);animation-delay:.5s!important}#load .d2{stroke:var(--ink)}
+@keyframes draw{to{stroke-dashoffset:0}}
 #bar{width:220px;height:3px;background:var(--line);margin:14px auto 0}#bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .2s}
 </style>
 <div id="stage"></div>
-<div id="load"><div><h1>Galeries</h1><p id="lmsg">Building the model from the drawings…</p><div id="bar"><i id="lbar"></i></div></div></div>
+<div id="load"><div><svg viewBox="0 0 320 110" width="300" aria-hidden="true"><path class="d1" d="M45.8 84.5 L50.9 81.0 L56.0 77.6 L61.3 74.4 L66.6 71.3 L72.1 68.4 L77.6 65.6 L83.2 63.0 L88.8 60.6 L94.6 58.3 L100.3 56.1 L106.2 54.2 L112.1 52.3 L118.0 50.7 L124.0 49.2 L130.1 47.9 L136.1 46.8 L142.2 45.8 L148.3 45.1 L154.5 44.4 L160.6 44.0 L166.8 43.7 L173.0 43.6 L179.1 43.7 L185.3 44.0 L191.4 44.4 L197.6 45.0 L203.7 45.8 L209.8 46.7 L215.9 47.8 L221.9 49.1 L227.9 50.6 L233.8 52.2 L239.7 54.0 L245.6 56.0 L251.4 58.1 L257.1 60.4 L262.8 62.8 L268.4 65.4 L273.9 68.2 L279.3 71.1 L268.1 91.4 L263.2 88.8 L258.3 86.3 L253.3 84.0 L248.2 81.8 L243.1 79.8 L237.9 77.9 L232.7 76.1 L227.4 74.5 L222.1 73.1 L216.7 71.8 L211.3 70.6 L205.9 69.6 L200.5 68.8 L195.0 68.1 L189.5 67.6 L184.0 67.2 L178.5 67.0 L173.0 66.9 L167.5 67.0 L162.0 67.2 L156.5 67.6 L151.0 68.2 L145.5 68.9 L140.1 69.7 L134.6 70.7 L129.2 71.9 L123.9 73.2 L118.6 74.7 L113.3 76.3 L108.1 78.1 L102.9 80.0 L97.8 82.0 L92.7 84.2 L87.7 86.6 L82.8 89.0 L78.0 91.6 L73.2 94.4 L68.5 97.3 L63.9 100.3 L59.3 103.4 Z"/><path class="d2" d="M36.1 68.1 L41.5 64.3 L47.1 60.7 L52.8 57.3 L58.5 54.0 L64.4 50.9 L70.3 48.0 L76.3 45.2 L82.4 42.6 L88.6 40.1 L94.8 37.9 L101.1 35.8 L107.4 33.9 L113.8 32.1 L120.2 30.5 L126.7 29.2 L133.2 28.0 L139.8 26.9 L146.3 26.1 L152.9 25.4 L159.5 25.0 L166.1 24.7 L172.8 24.6 L179.4 24.7 L186.0 24.9 L192.6 25.4 L199.2 26.0 L205.8 26.8 L212.3 27.8 L218.8 29.0 L225.3 30.3 L231.8 31.9 L238.2 33.6 L244.5 35.5 L250.8 37.6 L257.0 39.8 L263.2 42.2 L269.3 44.8 L275.3 47.6 L281.3 50.5 L287.1 53.6 L275.2 75.4 L270.0 72.7 L264.6 70.1 L259.2 67.6 L253.8 65.3 L248.3 63.1 L242.7 61.1 L237.1 59.2 L231.4 57.5 L225.6 56.0 L219.9 54.6 L214.1 53.4 L208.2 52.3 L202.4 51.5 L196.5 50.7 L190.6 50.2 L184.7 49.8 L178.7 49.5 L172.8 49.5 L166.9 49.5 L161.0 49.8 L155.0 50.2 L149.1 50.8 L143.3 51.6 L137.4 52.5 L131.6 53.6 L125.8 54.8 L120.0 56.2 L114.3 57.8 L108.6 59.5 L103.0 61.4 L97.4 63.4 L91.9 65.6 L86.4 67.9 L81.1 70.4 L75.8 73.1 L70.5 75.8 L65.4 78.8 L60.3 81.8 L55.3 85.1 L50.4 88.4 Z"/></svg><h1>Galeries</h1><p id="lmsg">QCC · drawing set 17.01.2024 · rebuilding the model at 1:1</p><div id="bar"><i id="lbar"></i></div></div></div>
 
 <style>
-#story{position:fixed;left:calc(16px + var(--sl));top:calc(16px + var(--st));bottom:calc(136px + var(--sb));transition:transform .35s ease,opacity .35s;width:min(380px,calc(100vw - 32px));overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:thin;z-index:5;padding-right:4px}
+#story::-webkit-scrollbar{display:none}
+#story{scrollbar-width:none;-webkit-mask-image:linear-gradient(#000 calc(100% - 28px),transparent);mask-image:linear-gradient(#000 calc(100% - 28px),transparent);position:fixed;left:calc(16px + var(--sl));top:calc(16px + var(--st));bottom:calc(136px + var(--sb));transition:transform .35s ease,opacity .35s;width:min(380px,calc(100vw - 32px));overflow-y:auto;scroll-snap-type:y mandatory;z-index:5;padding-right:4px}
 .step{min-height:calc(100% - 0px);scroll-snap-align:start;display:flex;align-items:flex-start;padding-bottom:20px}
-.card{background:var(--panel);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:14px;padding:20px 20px 18px;box-shadow:0 10px 30px rgba(0,0,0,.08);width:100%}
+.card{background:var(--panel);backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);border:1px solid var(--line);border-radius:18px;padding:22px 22px 20px;box-shadow:0 1px 0 rgba(255,255,255,.4) inset,0 18px 40px -12px rgba(30,20,10,.25);width:100%}
+.card h2{letter-spacing:.005em}
 .card .ref{font-size:13px;color:var(--acc);font-weight:600}
-.card h2{font-size:32px;margin:4px 0 10px}
+.card h2{font-size:34px;margin:6px 0 10px}
 .card p{margin:0 0 12px;color:var(--mute)}
 .facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 14px}
 .facts div{border-top:1px solid var(--line);padding-top:6px}
-.facts b{display:block;font:22px/1.1 Questrial,sans-serif;color:var(--ink)}
+.facts b{display:block;font:24px/1.1 Questrial,sans-serif;color:var(--ink)}
+.facts div:first-child b{color:var(--acc)}
 .facts span{font-size:13px;color:var(--mute)}
 .thumb{display:flex;gap:12px;align-items:center;width:100%;background:none;border:1px solid var(--line);border-radius:10px;padding:8px;cursor:pointer;text-align:left;min-height:44px}
 .thumb:hover,.thumb:focus-visible{border-color:var(--acc);outline:none}
 .thumb img{width:88px;height:62px;object-fit:cover;border-radius:4px;background:#fff;flex:none;border:1px solid var(--line)}
 .thumb span{font-size:13px;color:var(--mute)}.thumb strong{display:block;color:var(--ink);font-weight:500;font-size:14px}
 .hint{font-size:13px;color:var(--mute);margin-top:10px}
+.gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.g1{background:none;border:1px solid var(--line);border-radius:10px;padding:6px;cursor:pointer;text-align:left;transition:border-color .2s,transform .2s}
+.g1:hover,.g1:focus-visible{border-color:var(--acc);transform:translateY(-1px);outline:none}
+.g1 img{display:block;width:100%;aspect-ratio:1191/842;object-fit:cover;border-radius:6px;background:#fff}
+.g1 span{display:block;font-size:12px;color:var(--mute);margin-top:5px;line-height:1.25}
 .intro h2{font-size:46px}
 body.notext #story{transform:translateX(-110%);opacity:0;pointer-events:none}
 @media(max-width:760px){
@@ -68,14 +79,15 @@ body.notext #story{transform:translateX(-110%);opacity:0;pointer-events:none}
 <div id="story" tabindex="0" aria-label="Portfolio sheets"></div>
 
 <style>
-#nav{position:fixed;right:16px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:4px;z-index:6}
+#nav{position:fixed;right:16px;top:calc(50% + 60px);transform:translateY(-50%);display:flex;flex-direction:column;gap:4px;z-index:6}
 #nav button{display:flex;align-items:center;justify-content:flex-end;gap:8px;background:none;border:0;cursor:pointer;min-height:30px;padding:0 4px}
 #nav i{width:9px;height:9px;border-radius:50%;background:var(--line);border:1px solid var(--mute);transition:.2s}
 #nav span{font-size:12px;color:var(--mute);opacity:0;transition:.2s;background:var(--panel);padding:2px 7px;border-radius:6px;white-space:nowrap}
 #nav button:hover span,#nav button:focus-visible span,#nav button.on span{opacity:1}
 #nav button.on i{background:var(--acc);border-color:var(--acc);transform:scale(1.35)}
 @media(max-width:760px),(max-height:520px){#nav{display:none}}
-#cbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(72px + var(--sb));display:flex;align-items:center;gap:6px;background:var(--panel);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:14px;padding:5px;z-index:7;max-width:calc(100vw - 16px)}
+#cbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(72px + var(--sb));display:flex;align-items:center;gap:6px;background:var(--panel);backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);border:1px solid var(--line);border-radius:16px;padding:5px;z-index:7;max-width:calc(100vw - 16px);box-shadow:0 12px 30px -12px rgba(30,20,10,.3);overflow:hidden}
+#cbar::after{content:'';position:absolute;left:0;bottom:0;height:2px;width:var(--prog,0%);background:var(--acc);transition:width .5s ease}
 #cbar button{min-width:44px;min-height:44px;border:1px solid var(--line);background:none;border-radius:10px;cursor:pointer;font-size:20px;line-height:1}
 #cbar button:disabled{opacity:.35;cursor:default}
 #cbar .now{padding:0 10px;text-align:center;min-width:150px;font-size:14px;line-height:1.2}
@@ -88,7 +100,7 @@ body.notext #story{transform:translateX(-110%);opacity:0;pointer-events:none}
 <div id="cbar" role="group" aria-label="Chapter navigation"><button id="cPrev" aria-label="Previous chapter" title="Previous (↑ or ←)">‹</button><div class="now" id="cNow"></div><button id="cNext" aria-label="Next chapter" title="Next (↓ or →)">›</button><button id="cText" aria-pressed="false" title="Hide or show the text (H)">Hide text</button></div>
 
 <style>
-#tools{position:fixed;left:50%;bottom:calc(16px + var(--sb));transform:translateX(-50%);display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;justify-content:flex-start;background:var(--panel);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:14px;padding:6px;z-index:7;max-width:calc(100vw - 16px)}
+#tools{position:fixed;left:50%;bottom:calc(16px + var(--sb));transform:translateX(-50%);display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;justify-content:flex-start;background:var(--panel);backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);border:1px solid var(--line);border-radius:16px;padding:6px;z-index:7;max-width:calc(100vw - 16px);box-shadow:0 12px 30px -12px rgba(30,20,10,.3)}
 #tools button{white-space:nowrap;border:1px solid transparent;background:none;border-radius:9px;padding:0 12px;min-height:40px;cursor:pointer;font-size:14px}
 #tools button[aria-pressed=true]{background:var(--acc2);border-color:var(--acc);color:var(--ink)}
 #tools button:hover,#tools button:focus-visible{border-color:var(--line);outline:none}
@@ -104,24 +116,39 @@ body.notext #story{transform:translateX(-110%);opacity:0;pointer-events:none}
  <button id="tLab" aria-pressed="true">Labels</button>
  <button id="tSpin" aria-pressed="false">Spin</button>
  <label for="tCut">Cut <input id="tCut" type="range" min="0" max="100" value="0"></label>
+ <label for="tSun" title="Time of day">Sun <input id="tSun" type="range" min="0" max="100" value="58"></label>
  <button id="tReset">Reset view</button>
 </div>
 
 <style>
-#info{position:fixed;right:16px;bottom:84px;width:min(300px,calc(100vw - 32px));background:var(--panel);backdrop-filter:blur(10px);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:14px 16px;z-index:8;display:none}
+#info{position:fixed;right:16px;bottom:84px;width:min(320px,calc(100vw - 32px));background:var(--panel);backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);border:1px solid var(--line);border-radius:16px;padding:16px 18px;z-index:8;display:none;box-shadow:0 18px 40px -12px rgba(30,20,10,.3);animation:pop .25s ease}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}}
 #info h3{font-size:22px;margin-bottom:4px}#info p{margin:0;color:var(--mute);font-size:14px}
 #info table{width:100%;border-collapse:collapse;margin-top:8px;font-size:13px}#info td{padding:3px 0;border-top:1px solid var(--line)}#info td:last-child{text-align:right;color:var(--ink)}
 #info .x{position:absolute;right:6px;top:6px;border:0;background:none;width:36px;height:36px;cursor:pointer;font-size:20px;color:var(--mute)}
-#tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);font-size:12px;padding:3px 8px;border-radius:6px;z-index:9;display:none;white-space:nowrap}
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);font-size:12px;padding:5px 10px 5px 22px;border-radius:999px;z-index:9;display:none;white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,.2)}
+#tip::before{content:'';position:absolute;left:9px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:var(--acc)}
 #labels{position:fixed;inset:0;pointer-events:none;z-index:3;overflow:hidden}
-.lb{position:absolute;transform:translate(-50%,-50%);font-size:11px;line-height:1.15;text-align:center;color:var(--ink);white-space:nowrap;text-shadow:0 0 3px var(--bg),0 0 3px var(--bg)}
+.lb{position:absolute;left:0;top:0;will-change:transform;transition:opacity .35s ease;font-size:11px;line-height:1.15;text-align:center;color:var(--ink);white-space:nowrap;text-shadow:0 0 3px var(--bg),0 0 3px var(--bg)}
 .lb b{display:block;font-weight:600;font-size:12px}
 .lb.g{width:22px;height:22px;border:1px solid var(--ink);border-radius:50%;background:var(--bg);display:grid;place-items:center;font-size:9px;font-weight:600;text-shadow:none}
-.lb.lv{transform:translate(0,-50%);text-align:left;border-bottom:1px solid var(--acc);padding:0 4px 1px 14px;color:var(--acc);font-weight:600}
+.lb.lv{text-align:left;border-bottom:1px solid var(--acc);padding:0 4px 1px 14px;color:var(--acc);font-weight:600}
 .lb.call{font:14px Questrial,sans-serif;background:var(--panel);padding:3px 8px;border-radius:6px;border:1px solid var(--line)}
 @media(max-width:760px){#info{left:8px;right:8px;width:auto;top:calc(8px + var(--st));bottom:auto;max-height:45dvh;overflow:auto}.lb{font-size:10px}.lb b{font-size:11px}.lb.g{width:18px;height:18px;font-size:8px}.lb.call{font-size:12px}}
 #info{bottom:calc(136px + var(--sb))}
 </style>
+<style>
+#map{position:fixed;right:calc(16px + var(--sr));top:calc(16px + var(--st));width:270px;height:128px;z-index:6;background:var(--panel);backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 30px -12px rgba(30,20,10,.3);cursor:crosshair;touch-action:none}
+#map svg{width:100%;height:100%;display:block}
+#map .ft{fill:var(--line);stroke:none}#map .rm{fill:light-dark(#d8b79a,#6b4b36)}#map .cn{fill:none;stroke:var(--mute);stroke-width:.6;stroke-dasharray:2 2}
+#map .ps{fill:none;stroke:#8e4a3e;stroke-width:.6}#map .cam{fill:var(--acc)}#map .fov{fill:var(--acc);opacity:.18}#map .cut{stroke:var(--ink);stroke-width:1.4}
+#map .nn{font:600 9px Inter,sans-serif;fill:var(--ink)}
+#map small{position:absolute;left:10px;bottom:5px;font-size:10px;color:var(--mute);pointer-events:none}
+@media(max-width:760px){#map{width:150px;height:72px;right:8px;top:calc(8px + var(--st));border-radius:12px}#map small{display:none}}
+@media(max-height:520px) and (orientation:landscape){#map{top:auto;bottom:calc(64px + var(--sb));right:8px;width:170px;height:80px}#map small{display:none}}
+@media(min-width:761px) and (max-height:700px){#nav{display:none}}
+</style>
+<div id="map" title="Plan view — tap to fly there"><svg id="mapSvg" viewBox="0 0 270 128"></svg><small>Plan · tap to fly</small></div>
 <div id="labels"></div>
 <div id="tip"></div>
 <div id="info" role="dialog" aria-live="polite"><button class="x" aria-label="Close">×</button><div id="infoBody"></div></div>
@@ -143,6 +170,7 @@ body.notext #story{transform:translateX(-110%);opacity:0;pointer-events:none}
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/environments/RoomEnvironment.js"></script>
 <script>
 {
 /* ================= DATA — all dimensions read from the drawing set =================
@@ -202,7 +230,7 @@ renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 renderer.outputEncoding=THREE.sRGBEncoding;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=.95;
 stage.appendChild(renderer.domElement);
 const scene=new THREE.Scene();
-const camera=new THREE.PerspectiveCamera(35,1,0.5,3000);
+const camera=new THREE.PerspectiveCamera(35,1,0.5,2800);
 const controls=new THREE.OrbitControls(camera,renderer.domElement);
 controls.enableDamping=true;controls.dampingFactor=.08;controls.maxPolarAngle=Math.PI*.495;controls.minDistance=6;controls.maxDistance=900;
 controls.screenSpacePanning=true;controls.rotateSpeed=SMALL?.7:1;controls.zoomSpeed=SMALL?.8:1;controls.touches={ONE:THREE.TOUCH.ROTATE,TWO:THREE.TOUCH.DOLLY_PAN};
@@ -221,18 +249,20 @@ function patch(m){
   s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vW;').replace('#include <project_vertex>','#include <project_vertex>\nvW=(modelMatrix*vec4(transformed,1.0)).xyz;');
   s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vW;uniform int uMode;uniform float uR;uniform vec3 uP;uniform vec3 uN;uniform float uY;uniform vec2 uC;uniform vec3 uPoche;')
   .replace('void main() {','void main() {\n if(uMode==1&&dot(vW-uP,uN)>0.0)discard;\n if(uMode==2&&length(vW.xz-uC)<uR)discard;\n if(uMode==3&&vW.y>uY)discard;')
+  .replace('#include <color_fragment>','#include <color_fragment>\n#ifdef SLATS\n float sa=atan(vW.z-uC.y,vW.x-uC.x)*length(vW.xz-uC);float sl=smoothstep(.35,.45,fract(sa/0.28))*(1.-smoothstep(.85,.95,fract(sa/0.28)));diffuseColor.rgb*=mix(mix(.8,1.02,sl),.93,smoothstep(14.,55.,distance(vW,cameraPosition)));\n#endif')
   .replace('#include <dithering_fragment>','#include <dithering_fragment>\n if(uMode>0&&!gl_FrontFacing)gl_FragColor=vec4(uPoche,1.0);');
  };
  return m;
 }
 const M=(c,o={})=>patch(new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.85,metalness:0},o)));
 const mat={
- concrete:M(0xe9e6df),white:M(0xf1efe9),wall:M(0xecebe5),floor:M(0xcdbfa9),terra:M(0xc4704a,{roughness:.95}),
- patio:M(0xd8c7ad),garden:M(0x9fae7f),sand:M(0xcfc6ad),core:M(0xdedad2),boh:M(0xe4dcd0),
- glass:patch(new THREE.MeshStandardMaterial({color:0x9fc2cc,transparent:true,opacity:.28,roughness:.1,metalness:.2,depthWrite:false})),
- mull:M(0x3a3d40,{roughness:.5}),dark:M(0x2b2b2b),pier:M(0xefede8),canopyTop:M(0x3b3d3f,{roughness:.6}),canopyUnder:M(0xf4f3ef),
+ concrete:M(0xe9e6df),white:M(0xf4f2ed),wall:M(0xf0eee8),floor:M(0xc98256,{roughness:.8}),terra:M(0xc26a40,{roughness:.85}),
+ patio:M(0xd6b597,{roughness:.9}),garden:M(0x8fa070),sand:M(0xd6cdb4),core:M(0xdedad2),boh:M(0xe4dcd0),
+ glass:patch(new THREE.MeshStandardMaterial({color:0xa9c9d2,transparent:true,opacity:.32,roughness:.04,metalness:.35,depthWrite:false})),
+ glow:patch(new THREE.MeshStandardMaterial({color:0xfdf8ef,emissive:0xffd6a0,emissiveIntensity:0,roughness:.9})),
+ mull:M(0x3a3d40,{roughness:.5}),dark:M(0x2b2b2b),pier:M(0xe8e5de,{roughness:.95}),canopyTop:M(0x2b2e32,{roughness:.6}),canopyUnder:(()=>{const m=M(0xc19468,{roughness:.7});m.defines={SLATS:''};return m})(),
  rib:M(0x6e3b33,{roughness:.6}),palm:M(0x7f8a5a),trunk:M(0x8a7a62),sculpt:M(0x8e2a26,{roughness:.5}),
- gravel:M(0xbdb7aa),pick:patch(new THREE.MeshBasicMaterial({color:0xc4572f,transparent:true,opacity:0,depthWrite:false}))
+ gravel:M(0xb3ac9e,{roughness:1}),pick:patch(new THREE.MeshBasicMaterial({color:0xc4572f,transparent:true,opacity:0,depthWrite:false}))
 };
 
 /* ---- geometry: a solid sector between radii r0..r1, angles a0..a1, bottom/top heights linear in r ---- */
@@ -262,7 +292,7 @@ function add(g,geo,m,o={}){const me=new THREE.Mesh(geo,m);me.castShadow=o.cast!=
  return me}
 
 /* ---- site ---- */
-const ground=new THREE.Mesh(new THREE.CircleGeometry(1400,64),M(0xecebe5));ground.rotation.x=-Math.PI/2;ground.position.y=-0.06;ground.receiveShadow=true;scene.add(ground);
+const ground=new THREE.Mesh(new THREE.CircleGeometry(2400,64),M(0xd9d3c4,{roughness:1}));ground.rotation.x=-Math.PI/2;ground.position.y=-0.06;ground.receiveShadow=true;scene.add(ground);
 add('site',sector(R.roofOut,R.garden,A0-0.8,A1+1.5,-0.05,0.02),mat.sand,{cast:false});
 add('site',sector(118,R.roofIn,A0-0.8,A1+1.5,-0.05,-0.04),mat.patio,{cast:false});
 add('site',sector(R.roofIn,R.roofOut,A0-0.3,A1+0.3,-0.05,-0.02),mat.patio,{cast:false});
@@ -271,6 +301,7 @@ add('site',sector(R.roofIn,R.roofOut,A0-0.3,A1+0.3,-0.05,-0.02),mat.patio,{cast:
 const picks=[];
 function room(name,a0,a1,r0,r1,m,info,h=3.5){
  add('build',sector(r0,r1,a0,a1,-0.02,0.02),m,{cast:false,info});
+ if(m!==mat.patio){const c=new THREE.Mesh(sector(r0,r1,a0,a1,3.48,3.52),mat.glow);c.raycast=()=>{};grp('roof').add(c)}
  const v=add('picks',sector(r0,r1,a0,a1,0.03,h),mat.pick.clone(),{cast:false,info});v.userData.pick=true;picks.push(v);return v;
 }
 ROOMS.forEach(([n,ar,a0,a1,k,ex,list])=>{
@@ -301,7 +332,7 @@ function spans(a0,a1){const out=[];let s=a0;OPEN.slice().sort((p,q)=>p[0]-q[0]).
 spans(A0,A1).forEach(([a,b])=>add('build',sector(R.fOut,R.nW,a,b,0,H.slabB),mat.wall,{info:{t:'North wall',d:'Solid rear wall toward the north terrace and garden'}}));
 // south glazed façade
 spans(-123.78,-62.84).forEach(([a,b])=>{
- add('glass',sector(R.sGl,R.sGl+0.04,a,b,0,H.slabB),mat.glass,{cast:false,info:{t:'Façade vitrée double hauteur',d:'Full-height glazed south façade under the canopy'}});
+ add('glass',sector(R.sGl,R.sGl+0.04,a,b,0,H.slabB),mat.glass,{cast:false,info:{t:'Façade vitrée double hauteur',d:'Full-height glazed south façade under the canopy. Doors in the Revit model: Schüco aluminium door system (ADS) with Schüco handles.'}});
  const step=1.2/R.sGl*180/Math.PI;for(let x=a;x<=b;x+=step)add('glass',sector(R.sGl-0.06,R.sGl+0.1,x,x+0.025,0,H.slabB),mat.mull);
  add('glass',sector(R.sGl-0.06,R.sGl+0.1,a,b,H.slabB-0.12,H.slabB),mat.mull);
 });
@@ -311,6 +342,12 @@ spans(-123.78,-62.84).forEach(([a,b])=>{
  for(let i=0;i<60;i++){const p1=new THREE.Vector3((rnd()-.5)*2.6,rnd()*3,(rnd()-.5)*2.6),p2=new THREE.Vector3((rnd()-.5)*2.6,rnd()*3,(rnd()-.5)*2.6);
   const d=p2.clone().sub(p1),cy=new THREE.Mesh(new THREE.CylinderGeometry(.05,.05,d.length(),6),mat.sculpt);cy.position.copy(p1).add(p2).multiplyScalar(.5);cy.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());cy.castShadow=true;g.add(cy)}
  g.position.copy(c);g.traverse(o=>o.userData.info={t:'Sculpture — Galerie 05',d:'Lattice sculpture shown at the centre of Galerie 05 in the perspective section'});grp('build').add(g);}
+
+/* ---- bar counter and stools (Cor "Drop" stools, from the Revit model) ---- */
+add('build',sector(140.6,146.4,-116.35,-115.95,0,1.10),mat.white,{info:{t:'Bar counter',d:'Bar counter position from the ground plan'}});
+{const sInfo={t:'Bar stool — Cor "Drop"',d:'Stackable bar stool specified in the Revit model',rows:[['Seat height','81 cm (also 68 cm version)'],['Maker','Cor']]};
+ for(let r=141.0;r<146.2;r+=0.75){const g=new THREE.Group();const seat=new THREE.Mesh(new THREE.CylinderGeometry(.2,.2,.05,16),mat.terra);seat.position.y=.81;g.add(seat);
+  const leg=new THREE.Mesh(new THREE.CylinderGeometry(.025,.025,.81,6),mat.dark);leg.position.y=.405;g.add(leg);g.position.copy(P(r,-116.62,0));g.traverse(o=>{o.castShadow=true;o.userData.info=sInfo});grp('build').add(g)}}
 
 /* ---- roof (terrace 3.95, acrotère 4.55) ---- */
 add('roof',sector(R.roofIn,R.roofOut,A0-0.1,A1+0.1,H.slabB,H.terr),mat.gravel,{info:{t:'Toiture-terrasse',d:'Flat roof slab, top at 3.95, overhanging the north terrace to the terrace limit',rows:[['Terrace level','3.95'],['Acrotère','4.55'],['Slab depth (radial)','16.05 m']]}});
@@ -323,10 +360,10 @@ add('roof',sector(R.roofIn,R.roofOut,A1,A1+0.1,H.terr,H.acro),mat.white,{info:ac
 GRID.forEach(a=>add('build',sector(R.nCol-0.3,R.nCol+0.3,a-0.05,a+0.05,0,H.slabB),mat.dark,{info:{t:'Column — north terrace',d:'On grid line, carrying the roof overhang'}}));
 
 /* ---- canopy (6.25 → 6.05) and leaning concrete blades ---- */
-const cInfo={t:'Canopée',d:'Sloping canopy over the peripheral gallery: 6.25 at the patio edge falling to 6.05 over the galleries',rows:[['High edge','6.25'],['Low edge','6.05'],['Canopy level','6.00'],['Width (radial)','15.0 m']]};
+const cInfo={t:'Canopée',d:'Sloping canopy over the peripheral gallery: 6.25 at the patio edge falling to 6.05 over the galleries. The Revit model builds it from a canopy structure and grid, wood-finish aluminium slats, curved aluminium edges and an acoustic ceiling.',rows:[['Underside','Wood-finish aluminium slats (Revit)'],['High edge','6.25'],['Low edge','6.05'],['Canopy level','6.00'],['Width (radial)','15.0 m']]};
 const yB=r=>H.canBS+(H.canBN-H.canBS)*(r-R.canIn)/(R.canOut-R.canIn);
-add('canopy',sector(R.canIn,R.canOut,A0-0.4,A1+0.4,H.canBS,H.canS,H.canBN,H.canN),mat.canopyUnder,{info:cInfo});
-add('canopy',sector(R.canIn,R.canOut,A0-0.4,A1+0.4,H.canS-0.06,H.canS+0.0,H.canN-0.06,H.canN+0.0),mat.canopyTop,{cast:false,info:cInfo});
+add('canopy',sector(R.canIn,R.canOut,A0-0.4,A1+0.4,H.canBS,H.canS-0.04,H.canBN,H.canN-0.04),mat.canopyUnder,{info:cInfo});
+add('canopy',sector(R.canIn,R.canOut,A0-0.4,A1+0.4,H.canS-0.04,H.canS,H.canN-0.04,H.canN),mat.canopyTop,{cast:false,info:cInfo});
 const bladeInfo={t:'Élément en béton',d:'Tapered, leaning concrete blade on each grid line, carrying the canopy over the peripheral gallery',rows:[['Grid','X00 – X24'],['Bay on column line','5.75 m']]};
 GRID.forEach(a=>{
  const t=0.28/R.col*180/Math.PI/2, rb0=R.col-0.25, rb1=R.col+0.25, rt0=R.col-1.6, rt1=R.col+0.4;
@@ -353,11 +390,11 @@ PARASOLS.forEach(([r,a],k)=>{
 });
 /* ---- palms ---- */
 {const rnd=mulberry(3);const spots=[[160,-121.5],[158,-117.5],[162,-107],[156,-104.5],[161,-97],[158,-99.5],[163,-90.5],[160,-82],[157,-79.5],[162,-76.8],[159,-71],[163,-66.5],[158,-64],[147.3,-124.4],[147.3,-62.2]];
- spots.forEach(([r,a],i)=>{const g=new THREE.Group(),h=5+rnd()*3.5;
+ spots.forEach(([r,a],i)=>{const g=new THREE.Group(),royal=i%3!=1,h=royal?7.5:3.0;
   const tr=new THREE.Mesh(new THREE.CylinderGeometry(.16,.26,h,7),mat.trunk);tr.position.y=h/2;tr.castShadow=true;g.add(tr);
   for(let f=0;f<9;f++){const fr=new THREE.Mesh(new THREE.ConeGeometry(.35,3.4,4,1,true),mat.palm);fr.scale.z=.15;fr.position.set(0,h,0);
    fr.rotation.set(0,f/9*Math.PI*2,0);fr.rotateZ(Math.PI/2+0.35+rnd()*.25);fr.translateY(1.6);fr.castShadow=true;g.add(fr)}
-  g.position.copy(P(r,a,0));g.rotation.y=rnd()*6;g.traverse(o=>o.userData.info={t:'Palm',d:'Landscape planting in the north garden'});grp('site').add(g)})}
+  g.position.copy(P(r,a,0));g.rotation.y=rnd()*6;g.traverse(o=>o.userData.info=royal?{t:'Palmier royal de Cuba',d:'Cuban royal palm, as specified in the Revit model',rows:[['Height','7.5 m']]}:{t:'Palmier doré',d:'Golden palm, as specified in the Revit model',rows:[['Height','3.0 m']]});grp('site').add(g)})}
 
 /* ---- plan underlay (sheet 1 at true scale) ---- */
 const UND={x0:42.4573,y0:168.2304,x1:1159.5339,y1:616.1394};const MPT=0.0254/72*500,CPT=[642.8,1143.3];
@@ -365,32 +402,41 @@ const und=new THREE.Mesh(new THREE.PlaneGeometry((UND.x1-UND.x0)*MPT,(UND.y1-UND
 und.rotation.x=-Math.PI/2;
 und.position.set(((UND.x0+UND.x1)/2-CPT[0])*MPT-OX,0.06,((UND.y0+UND.y1)/2-CPT[1])*MPT-OZ);und.renderOrder=2;scene.add(und);
 
-/* ---- floating portfolio deck of the 7 sheets ---- */
-const deck=new THREE.Group();scene.add(deck);const cards=[];
 const tl=new THREE.TextureLoader();
-SHEETS.forEach((s,i)=>{
- const w=42,h=w*842/1191;
- const g=new THREE.Group();
- const back=new THREE.Mesh(new THREE.BoxGeometry(w+0.8,h+0.8,0.25),new THREE.MeshStandardMaterial({color:0xffffff,roughness:.9}));back.castShadow=true;g.add(back);
- const face=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color:0xffffff,toneMapped:false}));face.position.z=0.13;g.add(face);
- g.userData={sheet:i,info:{t:s.t,d:'Sheet '+(i+1)+' of 7'+(s.s?' — scale '+s.s:'')+'. Click to open full size.'}};
- g.traverse(o=>{o.userData.sheet=i;o.userData.info=g.userData.info});
- deck.add(g);cards.push({g,face});
-});
-function layoutDeck(t){ // fan above the garden
- cards.forEach(({g},i)=>{const k=i-3;const p=P(205,AM+k*9.5,20+Math.abs(k)*0.5);g.position.lerp(p,t);g.lookAt(P(60,AM,8));});
-}
-layoutDeck(1);
 
 /* ---- lights ---- */
-scene.add(new THREE.HemisphereLight(0xffffff,0x9c9282,.6));
-const sun=new THREE.DirectionalLight(0xfff1de,1.6);sun.position.set(-90,140,110);sun.castShadow=true;
+const pmrem=new THREE.PMREMGenerator(renderer);scene.environment=pmrem.fromScene(new THREE.RoomEnvironment(),0.04).texture;
+const hemi=new THREE.HemisphereLight(0xdfeaf2,0x8a7a64,.35);scene.add(hemi);
+const skyU={top:{value:new THREE.Color(0x9fbcd6)},hor:{value:new THREE.Color(0xeae6dc)},glow:{value:new THREE.Color(0xffd9b0)},sd:{value:new THREE.Vector3(0,1,0)}};
+const sky=new THREE.Mesh(new THREE.SphereGeometry(1300,48,24),new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,fog:false,toneMapped:false,uniforms:skyU,
+ vertexShader:'varying vec3 vD;void main(){vD=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',
+ fragmentShader:'uniform vec3 top;uniform vec3 hor;uniform vec3 glow;uniform vec3 sd;varying vec3 vD;void main(){float h=clamp(vD.y,0.,1.);vec3 c=mix(hor,top,pow(h,.55));float g=pow(max(dot(vD,normalize(sd)),0.),24.);c+=glow*g*.55;c=mix(c,hor,smoothstep(.06,-.02,vD.y));gl_FragColor=vec4(c,1.);}'}));
+sky.renderOrder=-1;scene.add(sky);
+const sun=new THREE.DirectionalLight(0xfff1de,1.6);sun.position.set(-90,140,110);sun.castShadow=true;scene.fog=new THREE.Fog(0xdfe4e6,420,1500);
 Object.assign(sun.shadow.camera,{left:-120,right:120,top:80,bottom:-80,near:10,far:500});sun.shadow.mapSize.set(SMALL?1024:2048,SMALL?1024:2048);sun.shadow.bias=-0.0004;sun.shadow.normalBias=0.04;
 scene.add(sun);scene.add(sun.target);
+const allMats=new Set();
+const cDay=new THREE.Color(0xfff3e2),cLow=new THREE.Color(0xff9a52),fDay=new THREE.Color(0xdde4e7),fDusk=new THREE.Color(0xe6b08c),fNight=new THREE.Color(0x1d2430);
+let night=0;
+function setSun(t){ // t 0..1: sunrise (east) → noon (south) → sunset (west)
+ const el=Math.sin(Math.PI*t)*62-4, az=90+t*180, e=rad(el), a=rad(az);
+ const d=new THREE.Vector3(Math.sin(a)*Math.cos(e),Math.sin(e),-Math.cos(a)*Math.cos(e));
+ skyU.sd.value.copy(d);
+ sun.position.copy(d).multiplyScalar(220);sun.target.position.set(0,0,0);
+ const day=THREE.MathUtils.clamp(el/22,0,1);night=THREE.MathUtils.clamp((9-el)/13,0,1);
+ sun.intensity=1.45*THREE.MathUtils.clamp(el/8,0,1);sun.color.copy(cLow).lerp(cDay,day);
+ hemi.intensity=.15+.25*day;renderer.toneMappingExposure=.7+.06*day;
+ scene.fog.color.copy(fDusk).lerp(fDay,day).lerp(fNight,night*.85);
+ skyU.hor.value.copy(scene.fog.color);skyU.top.value.set(0x2a3a5c).lerp(new THREE.Color(0x8fb0cf),day).lerp(new THREE.Color(0x0d1424),night*.7);
+ skyU.glow.value.set(0xffb27a).lerp(new THREE.Color(0xfff1d8),day);
+ mat.glow.emissiveIntensity=night*1.6;
+ scene.traverse(o=>{if(o.material&&o.material.isMeshStandardMaterial)allMats.add(o.material)});
+ allMats.forEach(m=>m.envMapIntensity=.12+.28*day);
+}
 
 /* ================= LABELS ================= */
 const LBL=document.getElementById('labels');const lab=[];
-function L(html,pos,cls,set){const e=document.createElement('div');e.className='lb '+(cls||'');e.innerHTML=html;LBL.appendChild(e);lab.push({e,pos,set});}
+function L(html,pos,cls,set){const e=document.createElement('div');e.className='lb '+(cls||'');e.innerHTML=html;e.style.opacity=0;LBL.appendChild(e);lab.push({e,pos,set,on:false});}
 ROOMS.forEach(([n,a,a0,a1,k])=>{if(k=='pas')return;L(`<b>${n}</b>${a?a.toFixed(2)+' m²':''}`,P(144.2,(a0+a1)/2,0.4),'',['rooms'])});
 GRID.forEach((a,i)=>{L('X'+String(i).padStart(2,'0'),P(171,a,0),'g',['grid']);L('X'+String(i).padStart(2,'0'),P(123,a,0),'g',['grid'])});
 const lvX=P(R.roofOut+7,A1+0.6,0);
@@ -411,7 +457,7 @@ const STEPS=[
  {k:'intro',nav:'Portfolio',sheet:null,cls:'intro',title:'Galeries',
   text:'The full drawing set, rebuilt as one 3D model at the drawings’ own measurements: a 156 m crescent of galleries on a radial grid, under a sloping canopy. Scroll to move through the sheets; drag to rotate, scroll or pinch on the model to zoom, click anything to inspect it.',
   facts:[['25','grid lines X00–X24'],['15','galleries'],['6.00','canopy level'],['1:500','plan scale']],
-  cam:[P(-20,-74,135),P(146,-93,2)],roof:1,can:1,plan:0,deck:1,lab:[],spin:1},
+  cam:[P(-20,-74,135),P(146,-93,2)],roof:1,can:1,plan:0,lab:[]},
  {k:'plan',nav:'Plan RDC',sheet:0,title:'Plan du rez-de-chaussée',
   text:'The model is cut at 1.20 m, as a plan is, and laid over the original sheet at its true 1:500 scale: walls, cores and the glazed façade sit on the drawn lines. Gallery areas are the drawing’s own.',
   facts:[['200.74 m²','Galerie 05'],['12.16 m','gallery depth'],['5.75 m','bay at columns'],['6.58 m','bay at outer arc']],
@@ -456,25 +502,30 @@ const STEPS=[
   text:'As on the sheet: the gallery roofs lifted away to show the rooms, the canopy kept over the peripheral gallery, and the parasols on the patio.',
   facts:[['15','galleries'],['8','service cores'],['2','patio passages'],['1','bar']],
   cam:[P(78,-124,88),P(144,-94,0)],roof:0,can:1,plan:0,lab:['axo'],fov:34},
+ {k:'revit',nav:'Revit model',sheet:null,title:'From the Revit model',ref:'Revit 2021 · GA_QCC_GAL-DCE_24.05.28.rvt',
+  text:'Details read from the tender-stage Revit model. Its canopy is a structure and grid clad in wood-finish aluminium slats over an acoustic ceiling, the doors are Schüco ADS aluminium, and the bar uses Cor "Drop" stools. Planting is Cuban royal palms at 7.5 m and golden palms at 3.0 m. Furniture includes Steelcase Ramo-X tables, La Manufacture Trio coffee tables and Icons of Denmark Smile lounge chairs; sanitary ware is Kerasan with Mediclinics grab bars. The model also links the MEP consultant\u2019s IFC.',
+  facts:[['Revit 2021','model version'],['DCE','tender stage'],['7.5 m','royal palms'],['81 cm','bar stool seat']],
+  cam:[P(126.5,-118.6,1.6),P(138,-114.5,4.2)],roof:1,can:1,plan:0,lab:[],fov:60},
  {k:'end',nav:'All sheets',sheet:null,title:'All seven sheets',
-  text:'The portfolio deck floats above the garden. Click any sheet to open it full size; use the arrows in the viewer to page through.',
+  text:'Every original sheet, full resolution. Open one to zoom and pan, and page through the set with the arrows.',
   facts:[['7','sheets'],['17.01.2024','set date'],['1:200','sections'],['1:500','plans']],
-  cam:[P(100,-93,40),P(190,-93,18)],roof:1,can:1,plan:0,deck:1,lab:[],fov:40}
+  cam:[P(70,-70,95),P(146,-93,2)],roof:1,can:1,plan:0,lab:[],fov:32}
 ];
 
 /* ---- story panel ---- */
 const story=document.getElementById('story'),nav=document.getElementById('nav');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 story.innerHTML=STEPS.map((s,i)=>`<section class="step" data-i="${i}" id="s-${s.k}"><div class="card ${s.cls||''}">
- <div class="ref">${s.sheet!=null?'Sheet '+(s.sheet+1)+' / 7'+(SHEETS[s.sheet].s?' · '+SHEETS[s.sheet].s:''):i?'Portfolio':'QCC · Galeries · 17.01.2024'}</div>
+ <div class="ref">${s.ref?esc(s.ref):s.sheet!=null?'Sheet '+(s.sheet+1)+' / 7'+(SHEETS[s.sheet].s?' · '+SHEETS[s.sheet].s:''):i?'Portfolio':'QCC · Galeries · 17.01.2024'}</div>
  <h2>${esc(s.title)}</h2><p>${esc(s.text)}</p>
  <div class="facts">${s.facts.map(([b,t])=>`<div><b>${esc(b)}</b><span>${esc(t)}</span></div>`).join('')}</div>
- ${s.sheet!=null?`<button class="thumb" data-sheet="${s.sheet}"><img src="${SHEETS[s.sheet].f}" alt=""><span><strong>Open the original sheet</strong>${esc(SHEETS[s.sheet].t)}</span></button>`:`<button class="thumb" data-sheet="0"><img src="s7.jpg" alt=""><span><strong>Browse the drawings</strong>All 7 sheets, zoomable</span></button>`}
+${s.k=='end'?`<div class="gal">${SHEETS.map((x,j)=>`<button data-sheet="${j}" class="g1"><img src="${x.f}" alt=""><span>${j+1}. ${esc(x.t)}</span></button>`).join('')}</div>`:''}
+ ${s.k=='end'?'':s.sheet!=null?`<button class="thumb" data-sheet="${s.sheet}"><img src="${SHEETS[s.sheet].f}" alt=""><span><strong>Open the original sheet</strong>${esc(SHEETS[s.sheet].t)}</span></button>`:`<button class="thumb" data-sheet="0"><img src="s7.jpg" alt=""><span><strong>Browse the drawings</strong>All 7 sheets, zoomable</span></button>`}
  ${i==0?'<div class="hint">Swipe or scroll this panel, use ‹ › below, or the arrow keys, to move through the sheets. Double-tap the model to zoom to a spot.</div>':''}
 </div></section>`).join('');
 nav.innerHTML=STEPS.map((s,i)=>`<button data-i="${i}" aria-label="${esc(s.nav)}"><span>${esc(s.nav)}</span><i></i></button>`).join('');
 nav.addEventListener('click',e=>{const b=e.target.closest('button');if(b)story.children[+b.dataset.i].scrollIntoView({behavior:'smooth'})});
-story.addEventListener('click',e=>{const b=e.target.closest('.thumb');if(b)openLB(+b.dataset.sheet)});
+story.addEventListener('click',e=>{const b=e.target.closest('.thumb,.g1');if(b)openLB(+b.dataset.sheet)});
 
 let started=false;
 /* ---- state & transitions ---- */
@@ -501,11 +552,11 @@ function go(i){
  flyTo(s.cam[0],s.cam[1],fov);
  hideInfo();
  const n=STEPS.length;document.getElementById('cNow').innerHTML=`${esc(s.nav)}<small>${i+1} / ${n}${s.sheet!=null?' · sheet '+(s.sheet+1):''}</small>`;
- btn('cPrev').disabled=i==0;btn('cNext').disabled=i==n-1;
+ btn('cPrev').disabled=i==0;btn('cNext').disabled=i==n-1;document.getElementById('cbar').style.setProperty('--prog',((i+1)/n*100)+'%');
  if(started)try{history.replaceState(null,'','#'+s.k)}catch(e){}
 }
 function flyTo(p1,q1,f1){const d=camera.position.distanceTo(p1)+controls.target.distanceTo(q1);
- fly={t:0,dur:Math.min(2.4,Math.max(.9,d/160)),p0:camera.position.clone(),q0:controls.target.clone(),p1:p1.clone(),q1:q1.clone(),f0:camera.fov,f1,lift:Math.min(60,d*.12)}}
+ fly={t:0,dur:Math.min(2.2,Math.max(1.2,d/170)),p0:camera.position.clone(),q0:controls.target.clone(),p1:p1.clone(),q1:q1.clone(),f0:camera.fov,f1,lift:Math.min(60,d*.12)}}
 function goTo(i,smooth=true){i=Math.max(0,Math.min(STEPS.length-1,i));story.children[i].scrollIntoView({behavior:smooth&&!matchMedia('(prefers-reduced-motion: reduce)').matches?'smooth':'auto',block:'start'})}
 btn('cPrev').onclick=()=>goTo(cur-1);btn('cNext').onclick=()=>goTo(cur+1);
 function setText(show){document.body.classList.toggle('notext',!show);textBtn();resize()}
@@ -560,9 +611,9 @@ renderer.domElement.addEventListener('pointermove',e=>{
 });
 renderer.domElement.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY]});
 renderer.domElement.addEventListener('pointerup',e=>{
- if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>6)return;
+ if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>(e.pointerType=='touch'?12:6))return;down=null;
  const h=pickAt(e.clientX,e.clientY);if(!h){hideInfo();return}
- const o=h.object;if(o.userData.sheet!=null){openLB(o.userData.sheet);return}
+ const o=h.object;
  showInfo(o.userData.info,o);
 });
 let lastTap=0;
@@ -598,8 +649,40 @@ btn('lbOut').onclick=()=>{const r=lbView.getBoundingClientRect();zoomAt(1/1.3,r.
 btn('lbPrev').onclick=()=>openLB(li-1);btn('lbNext').onclick=()=>openLB(li+1);btn('lbClose').onclick=()=>lb.classList.remove('on');
 addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key=='Escape')lb.classList.remove('on');if(e.key=='ArrowRight')openLB(li+1);if(e.key=='ArrowLeft')openLB(li-1)});
 
+/* ================= MINIMAP ================= */
+const mapSvg=document.getElementById('mapSvg'),mapEl=document.getElementById('map');let MB=null;const NS='http://www.w3.org/2000/svg';
+function mxy(v){return[(v.x-MB.x0)*MB.k+MB.ox,(v.z-MB.z0)*MB.k+MB.oy]}
+function secPath(r0,r1,a0,a1){const p=[];for(let i=0;i<=24;i++)p.push(mxy(P(r1,a0+(a1-a0)*i/24)));for(let i=0;i<=24;i++)p.push(mxy(P(r0,a1-(a1-a0)*i/24)));return'M'+p.map(q=>q[0].toFixed(1)+' '+q[1].toFixed(1)).join(' L')+'Z'}
+function el(t,a){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);mapSvg.appendChild(e);return e}
+let mCam,mFov,mCut;
+function buildMap(){
+ const pts=[];for(let a=A0-2;a<=A1+2;a+=2)[110,R.garden].forEach(r=>pts.push(P(r,a)));
+ const x0=Math.min(...pts.map(p=>p.x)),x1=Math.max(...pts.map(p=>p.x)),z0=Math.min(...pts.map(p=>p.z)),z1=Math.max(...pts.map(p=>p.z));
+ const W=270,Hh=128,k=Math.min((W-20)/(x1-x0),(Hh-22)/(z1-z0));MB={x0,z0,k,ox:(W-(x1-x0)*k)/2,oy:(Hh-(z1-z0)*k)/2};
+ mapSvg.innerHTML='';
+ el('path',{d:secPath(R.roofOut,R.garden,A0-0.8,A1+1.5),class:'ft',opacity:.5});
+ el('path',{d:secPath(R.roofIn,R.roofOut,A0,A1),class:'ft'});
+ ROOMS.forEach(([n,ar,a0,a1,k2])=>{if(k2!='pas')el('path',{d:secPath(R.fIn,R.fOut,a0,a1),class:'rm'})});
+ el('path',{d:secPath(R.canIn,R.canOut,A0-0.4,A1+0.4),class:'cn'});
+ PARASOLS.forEach(([r,a])=>{const [x,y]=mxy(P(r,a));el('circle',{cx:x,cy:y,r:5.3*k,class:'ps'})});
+ mCut=el('path',{class:'cut',d:'',fill:'none'});mFov=el('path',{class:'fov',d:''});mCam=el('circle',{r:3.2,class:'cam'});
+ const t=el('text',{x:W-14,y:14,class:'nn','text-anchor':'middle'});t.textContent='N';el('path',{d:`M${W-14} 17 l-3 7 l3 -2 l3 2z`,fill:'currentColor',class:'nn'});
+}
+function updMap(){if(!MB)return;
+ const [cx,cy]=mxy(camera.position),[tx,ty]=mxy(controls.target);mCam.setAttribute('cx',cx);mCam.setAttribute('cy',cy);
+ const dir=Math.atan2(ty-cy,tx-cx),half=rad(camera.fov*camera.aspect/2),L=60;
+ mFov.setAttribute('d',`M${cx} ${cy} L${cx+Math.cos(dir-half)*L} ${cy+Math.sin(dir-half)*L} L${cx+Math.cos(dir+half)*L} ${cy+Math.sin(dir+half)*L}Z`);
+ let d='';if(U.uMode.value==1){const p=U.uP.value,n=U.uN.value,t2=new THREE.Vector3(-n.z,0,n.x);const a=mxy(p.clone().addScaledVector(t2,-30)),b=mxy(p.clone().addScaledVector(t2,35));d=`M${a[0]} ${a[1]} L${b[0]} ${b[1]}`}
+ else if(U.uMode.value==2){const r=U.uR.value;const p=[];for(let a=A0;a<=A1;a+=2)p.push(mxy(P(r,a)));d='M'+p.map(q=>q[0].toFixed(1)+' '+q[1].toFixed(1)).join(' L')}
+ mCut.setAttribute('d',d);
+}
+function mapTo(e){if(!MB)return;const r=mapSvg.getBoundingClientRect();const sx=(e.clientX-r.left)/r.width*270,sy=(e.clientY-r.top)/r.height*128;
+ const x=(sx-MB.ox)/MB.k+MB.x0,z=(sy-MB.oy)/MB.k+MB.z0;const tgt=new THREE.Vector3(x,1.5,z);const off=camera.position.clone().sub(controls.target);
+ if(off.length()>120)off.setLength(120);flyTo(tgt.clone().add(off),tgt,camera.fov)}
+mapEl.addEventListener('click',mapTo);
+
 /* ================= LOOP ================= */
-function themeBg(){const c=getComputedStyle(document.body).backgroundColor;scene.background=new THREE.Color(c);scene.fog=new THREE.Fog(scene.background,500,1400);ground.material.color.set(scene.background).multiplyScalar(.93)}
+function themeBg(){ground.material.color.set(0xcdc5b2)}
 new MutationObserver(themeBg).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',themeBg);
 function resize(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;
@@ -614,31 +697,31 @@ const tmp=new THREE.Vector3();
 function frame(){
  const now=performance.now(),dt=Math.min(.05,(now-(frame.l||now))/1000);frame.l=now;
  if(fly){fly.t=Math.min(1,fly.t+(matchMedia('(prefers-reduced-motion: reduce)').matches?1:dt/fly.dur));const k=ease(fly.t);
-  camera.position.lerpVectors(fly.p0,fly.p1,k);camera.position.y+=Math.sin(Math.PI*k)*fly.lift;controls.target.lerpVectors(fly.q0,fly.q1,k);camera.fov=fly.f0+(fly.f1-fly.f0)*k;camera.updateProjectionMatrix();if(fly.t>=1)fly=null}
+  camera.position.lerpVectors(fly.p0,fly.p1,k);controls.target.lerpVectors(fly.q0,fly.q1,k);camera.fov=fly.f0+(fly.f1-fly.f0)*k;camera.updateProjectionMatrix();if(fly.t>=1)fly=null}
  controls.autoRotate=st.spin&&!fly;controls.autoRotateSpeed=.5;
  controls.update();
- vis.roof+=(st.roof-vis.roof)*.12;vis.can+=(st.can-vis.can)*.12;vis.deck+=(st.deck-vis.deck)*.08;
- groups.roof.visible=vis.roof>.02;groups.roof.position.y=(1-vis.roof)*14;
- groups.canopy.visible=vis.can>.02;groups.canopy.position.y=(1-vis.can)*20;
- deck.visible=vis.deck>.02;deck.scale.setScalar(Math.max(.001,vis.deck));deck.position.y=(1-vis.deck)*30;
+ groups.roof.visible=!!st.roof;groups.canopy.visible=!!st.can;
  und.material.opacity+=(st.plan-und.material.opacity)*.1;und.visible=und.material.opacity>.01;
  groups.levels.visible=(st.labs||[]).includes('levels');
- renderer.render(scene,camera);
+ renderer.render(scene,camera);updMap();
  // labels
  const w=stage.clientWidth,h=stage.clientHeight;const sets=st.lab?(st.labs||[]):[];
- for(const l of lab){const on=l.set.some(s=>sets.includes(s));if(!on){l.e.style.display='none';continue}
-  tmp.copy(l.pos);if(l.set.includes('roof')||l.set.includes('axo'))tmp.y+=0;tmp.project(camera);
-  if(tmp.z>1||tmp.x<-1.1||tmp.x>1.1||tmp.y<-1.1||tmp.y>1.1){l.e.style.display='none';continue}
-  l.e.style.display='';l.e.style.left=(tmp.x+1)/2*w+'px';l.e.style.top=(1-tmp.y)/2*h+'px'}
+ const calm=!fly;
+ for(const l of lab){const on=calm&&l.set.some(s=>sets.includes(s));
+  tmp.copy(l.pos).project(camera);const inside=tmp.z<1&&Math.abs(tmp.x)<1.05&&Math.abs(tmp.y)<1.05;
+  const show=on&&inside;if(l.on!==show){l.on=show;l.e.style.opacity=show?1:0}
+  if(inside){const lv=l.e.classList.contains('lv');l.e.style.transform=`translate3d(${((tmp.x+1)/2*w).toFixed(1)}px,${((1-tmp.y)/2*h).toFixed(1)}px,0) translate(${lv?'0':'-50%'},-50%)`}}
  requestAnimationFrame(frame);
 }
 
 /* ---- load sheet textures, then start ---- */
-let done=0;const total=SHEETS.length+1;const lbar=document.getElementById('lbar');
+let done=0;const total=1;const lbar=document.getElementById('lbar');
 function tick(){done++;lbar.style.width=(done/total*100)+'%';if(done>=total)start()}
-SHEETS.forEach((s,i)=>tl.load(s.f,t=>{t.encoding=THREE.sRGBEncoding;t.anisotropy=8;cards[i].face.material.map=t;cards[i].face.material.needsUpdate=true;tick()},undefined,tick));
 tl.load('plan_under.jpg',t=>{t.encoding=THREE.sRGBEncoding;t.anisotropy=8;und.material.map=t;und.material.needsUpdate=true;tick()},undefined,tick);
-function start(){if(started)return;started=true;themeBg();resize();const s=STEPS[0];camera.position.copy(P(60,-60,220));controls.target.copy(s.cam[1]);
+function start(){if(started)return;started=true;themeBg();resize();
+ {const dark=document.documentElement.dataset.theme=='dark'||(!document.documentElement.dataset.theme&&matchMedia('(prefers-color-scheme: dark)').matches);const v=dark?96:58;btn('tSun').value=v;setSun(v/100);}
+ btn('tSun').oninput=e=>setSun(+e.target.value/100);
+ buildMap();const s=STEPS[0];camera.position.copy(P(60,-60,220));controls.target.copy(s.cam[1]);
  const hi=STEPS.findIndex(x=>'#'+x.k==HASH0);if(hi>0){ioLock=performance.now()+900;goTo(hi,false);go(hi)}else go(0);
  if(innerWidth<=760)document.body.classList.add('peek');textBtn();
  const ld=document.getElementById('load');ld.style.opacity=0;setTimeout(()=>ld.remove(),700);requestAnimationFrame(frame)}
